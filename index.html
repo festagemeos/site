@@ -7,7 +7,7 @@
 
     <!-- CONFIGURAÇÃO PARA COMPARTILHAMENTO (WHATSAPP) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="🎉 Festa de Aniversário - Flávia e Renato - 5 Anos! - Venha comemorar com a gente! Dia 09/01 a partir das 14h no Clube Associação Brasil. Confirme sua presença!">
+    <meta property="og:title" content="🎉 Festa de Aniversário - Flávia e Renato - 5 Anos!">
     <meta property="og:description" content="Venha comemorar com a gente! Dia 09/01 a partir das 14h no Clube Associação Brasil. Confirme sua presença!">
     <meta property="og:image" content="https://github.com/festagemeos/site/blob/main/fotogemeos.jpeg?raw=true">
     <meta property="og:image:width" content="1200">
@@ -164,7 +164,10 @@
         #admin-panel { display: none; background: var(--branco); width: 95%; max-width: 1000px; margin: 2rem auto; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 4px solid #d32f2f; position: relative; z-index: 10; }
         #admin-panel h2 { color: #d32f2f; margin-bottom: 1rem; text-align: center; }
         .admin-header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px; }
-        .btn-voltar { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-family: 'Nunito', sans-serif; background: #4CAF50; color: white; }
+        .btn-voltar, .btn-exportar { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-family: 'Nunito', sans-serif; color: white; }
+        .btn-voltar { background: #4CAF50; }
+        .btn-exportar { background: #2196F3; margin-left: auto; }
+        .btn-voltar:hover, .btn-exportar:hover { opacity: 0.8; }
         .btn-deletar { background: #ff4d4d; color: white; border: none; padding: 0.6rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; }
         
         /* DASHBOARD */
@@ -196,6 +199,9 @@
             .container-formulario { padding: 1.5rem; }
             table { display: block; overflow-x: auto; white-space: nowrap; }
             .dashboard { flex-direction: column; }
+            
+            .admin-header-actions { flex-direction: column; align-items: stretch; }
+            .btn-exportar { margin-left: 0; }
         }
     </style>
 </head>
@@ -260,7 +266,7 @@
 
         <section class="localizacao">
             <h2>Onde será a festa?</h2>
-            <p style="color: white; margin-bottom: 1rem; font-weight: bold; text-shadow: 1px 1px 2px black;">Clube Associação Brasil | Campo de Santana |    BR. 116 n 25600</p>
+            <p style="color: white; margin-bottom: 1rem; font-weight: bold; text-shadow: 1px 1px 2px black;">Clube Associação Brasil | Campo de Santana | BR. 116 n 25600</p>
             <a href="https://www.google.com/maps/dir//Associa%C3%A7%C3%A3o+Brasil+%7C+Clube+de+Campo+em+Curitiba,+BR-116,+25600+-+Campo+de+Santana,+Curitiba+-+PR,+82590-100/@-25.4677022,-49.2942842,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x94dcfb4d91f60285:0xb3f8239085be9cb5!2m2!1d-49.3113787!2d-25.5718253?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-mapa">
                 📍 Abrir no Google Maps
             </a>
@@ -270,7 +276,10 @@
     <section id="admin-panel">
         <div class="admin-header-actions">
             <h2>🔒 Painel dos Pais - Lista</h2>
-            <button class="btn-voltar" id="btn-voltar">⬅️ Voltar ao Site</button>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-exportar" id="btn-exportar">📥 Exportar Lista (CSV)</button>
+                <button class="btn-voltar" id="btn-voltar">⬅️ Voltar ao Site</button>
+            </div>
         </div>
         
         <div class="dashboard">
@@ -337,6 +346,9 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
+
+        // Variável global para armazenar a lista atual
+        let listaConvidadosParaExportar = [];
 
         // ==========================================
         // LÓGICA DE ADICIONAR/REMOVER PESSOAS E TIPO
@@ -451,6 +463,7 @@
         const dashAdultos = document.getElementById('dash-adultos');
         const dashCriancas = document.getElementById('dash-criancas');
         const btnVoltar = document.getElementById('btn-voltar');
+        const btnExportar = document.getElementById('btn-exportar');
         const bannerAdmin = document.getElementById('banner-admin');
         
         // Elementos do Modal de Senha
@@ -463,13 +476,13 @@
 
         function solicitarSenha() {
             modalSenha.style.display = 'flex';
-            inputSenha.value = ''; // Limpa o campo
-            erroSenha.style.display = 'none'; // Esconde o erro
-            inputSenha.focus(); // Foca no campo
+            inputSenha.value = ''; 
+            erroSenha.style.display = 'none'; 
+            inputSenha.focus(); 
         }
 
         function abrirAdmin() {
-            modalSenha.style.display = 'none'; // Fecha modal de senha
+            modalSenha.style.display = 'none'; 
             mainContent.style.display = 'none';
             adminPanel.style.display = 'block';
             window.scrollTo(0, 0);
@@ -481,7 +494,6 @@
             history.replaceState(null, null, window.location.pathname);
         }
 
-        // Verifica a senha
         btnEntrarSenha.addEventListener('click', () => {
             if (inputSenha.value === SENHA_CORRETA) {
                 abrirAdmin();
@@ -492,29 +504,60 @@
             }
         });
 
-        // Permite apertar Enter no campo de senha
         inputSenha.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
                 btnEntrarSenha.click();
             }
         });
 
-        // Cancelar senha
         btnCancelarSenha.addEventListener('click', () => {
             modalSenha.style.display = 'none';
-            history.replaceState(null, null, window.location.pathname); // Remove o #admin da URL
+            history.replaceState(null, null, window.location.pathname); 
         });
 
-        // Gatilhos de acesso
         bannerAdmin.addEventListener('dblclick', solicitarSenha);
         if (window.location.hash === '#admin') solicitarSenha();
         
         btnVoltar.addEventListener('click', fecharAdmin);
 
+        // ==========================================
+        // LÓGICA DE EXPORTAR LISTA (CSV)
+        // ==========================================
+        btnExportar.addEventListener('click', () => {
+            if (listaConvidadosParaExportar.length === 0) {
+                alert("A lista está vazia. Nenhum convidado para exportar.");
+                return;
+            }
+
+            // Cria o conteúdo do CSV
+            // \uFEFF é o BOM (Byte Order Mark) para garantir que o Excel leia os acentos corretamente
+            let csvContent = "\uFEFF"; 
+            csvContent += "Nome Completo,Tipo,Telefone\n";
+
+            listaConvidadosParaExportar.forEach(convidado => {
+                // Coloca os campos entre aspas para evitar problemas com vírgulas nos nomes
+                csvContent += `"${convidado.nome}","${convidado.tipo}","${convidado.telefone}"\n`;
+            });
+
+            // Cria o arquivo para download
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "lista_convidados_flavia_renato.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // ==========================================
+        // CARREGAMENTO DOS DADOS (TEMPO REAL)
+        // ==========================================
         const convidadosRef = ref(db, 'convidados');
         onValue(convidadosRef, (snapshot) => {
             const data = snapshot.val();
             tabelaBody.innerHTML = '';
+            listaConvidadosParaExportar = []; // Limpa a lista antes de repopular
             
             if (!data) {
                 tabelaBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Nenhum convidado confirmado ainda.</td></tr>';
@@ -532,6 +575,9 @@
                 const convidado = data[key];
                 const tr = document.createElement('tr');
                 
+                // Adiciona à lista de exportação
+                listaConvidadosParaExportar.push(convidado);
+
                 if (convidado.tipo === "Adulto") adultos++;
                 if (convidado.tipo === "Criança") criancas++;
 
