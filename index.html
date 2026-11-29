@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Festa de Aniversário - Flávia e Renato - 5 Anos</title>
 
-    <!-- ========================================== -->
     <!-- CONFIGURAÇÃO PARA COMPARTILHAMENTO (WHATSAPP) -->
-    <!-- ========================================== -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://github.com/festagemeos/site/blob/main/fotogemeos.jpeg?raw=true">
     <meta property="og:title" content="🥳 Convite para a festa de 5 anos dos Gêmeos Flávia e Renato">
@@ -16,7 +14,6 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
-    <!-- Fontes divertidas do Google -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
@@ -90,7 +87,7 @@
         
         .subtitulo-banner { font-family: 'Fredoka', sans-serif; font-size: 2.5rem; color: #fff; background: #ff1493; display: inline-block; padding: 5px 25px; border-radius: 50px; box-shadow: 0 5px 0 #a60060; transform: rotate(2deg); position: relative; z-index: 2; margin-top: 10px; }
 
-        /* --- FOTO (AUMENTADA) --- */
+        /* --- FOTO --- */
         .foto-convite-container { width: 95%; max-width: 650px; margin: 0 auto 2rem auto; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.25); border: 8px solid var(--branco); transform: rotate(1deg); transition: transform 0.3s; position: relative; z-index: 2; }
         .foto-convite-container:hover { transform: rotate(0deg) scale(1.02); }
         .foto-convite { width: 100%; height: auto; display: block; }
@@ -120,7 +117,6 @@
         .convidado-row input[type="text"] { flex: 2; margin-bottom: 0; }
         .convidado-row select { flex: 1; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 1rem; }
         
-        /* BOTÃO X MENOR */
         .btn-remover { background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
 
         .form-group input[type="text"], .form-group input[type="tel"] { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; font-family: 'Nunito', sans-serif; transition: border-color 0.3s; }
@@ -131,6 +127,7 @@
 
         button.btn-confirmar { width: 100%; padding: 1rem; background: linear-gradient(45deg, var(--roxo-magico), #7b68ee); color: var(--branco); border: none; border-radius: 10px; font-size: 1.2rem; font-family: 'Fredoka', sans-serif; font-weight: bold; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 1rem; }
         button.btn-confirmar:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+        button.btn-confirmar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
         /* --- LOCALIZAÇÃO --- */
         .localizacao { text-align: center; margin: 1rem auto 3rem auto; padding: 1rem; position: relative; z-index: 2; }
@@ -138,9 +135,7 @@
         .btn-mapa { display: inline-block; background: var(--amarelo-estrela); color: var(--texto-escuro); text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; border: 3px solid var(--branco); }
         .btn-mapa:hover { transform: scale(1.05); background: #ffcc00; }
 
-        /* =========================================
-           MODAL DE SUCESSO (POP-UP)
-           ========================================= */
+        /* --- MODAL DE SUCESSO --- */
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; padding: 20px;
         }
@@ -191,21 +186,13 @@
 </head>
 <body>
 
-    <!-- Fundo Animado -->
     <div class="background-animations">
-        <span class="floating-emoji">🎈</span>
-        <span class="floating-emoji">⭐</span>
-        <span class="floating-emoji">✨</span>
-        <span class="floating-emoji">🎈</span>
-        <span class="floating-emoji">🌟</span>
-        <span class="floating-emoji">🎉</span>
-        <span class="floating-emoji">✨</span>
+        <span class="floating-emoji">🎈</span><span class="floating-emoji">⭐</span><span class="floating-emoji">✨</span><span class="floating-emoji">🎈</span><span class="floating-emoji">🌟</span><span class="floating-emoji">🎉</span><span class="floating-emoji">✨</span>
         <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
     </div>
 
     <div class="content-wrapper" id="main-content">
         
-        <!-- BANNER (Duplo clique para abrir Admin) -->
         <header class="banner-criativo" id="banner-admin">
             <span class="theme-element gaby-1">🐱</span><span class="theme-element gaby-2">🌈</span><span class="theme-element gaby-3">🏠</span>
             <span class="theme-element toy-1">🤠</span><span class="theme-element toy-2">🚀</span><span class="theme-element toy-3">🦖</span>
@@ -216,12 +203,10 @@
             <h2 class="subtitulo-banner">✨ 5 Anos ✨</h2>
         </header>
 
-        <!-- FOTO -->
         <div class="foto-convite-container">
             <img src="https://github.com/festagemeos/site/blob/main/fotogemeos.jpeg?raw=true" alt="Flávia e Renato" class="foto-convite" onerror="this.src='https://via.placeholder.com/600x700/ffb6c1/ffffff?text=Foto+dos+Gemeos'">
         </div>
 
-        <!-- CARD DETALHES -->
         <div class="card-detalhes">
             <div class="card-header"><h3>🎟️ Detalhes da Festa</h3></div>
             <div class="card-body">
@@ -232,11 +217,9 @@
             <div class="card-footer">⚠️ Confirme sua presença até 03/01</div>
         </div>
 
-        <!-- FORMULÁRIO DE FAMÍLIA -->
         <section class="container-formulario" id="secao-rsvp">
             <h2>Confirme sua Presença! 🎈</h2>
             <form id="form-rsvp" autocomplete="off">
-                
                 <div class="form-group">
                     <label>Quem vai comparecer?</label>
                     <div id="convidados-container">
@@ -260,7 +243,6 @@
             </form>
         </section>
 
-        <!-- LOCALIZAÇÃO -->
         <section class="localizacao">
             <h2>Onde será a festa?</h2>
             <p style="color: white; margin-bottom: 1rem; font-weight: bold; text-shadow: 1px 1px 2px black;">Clube Associação Brasil | Campo de Santana</p>
@@ -270,14 +252,12 @@
         </section>
     </div>
 
-    <!-- PAINEL ADMIN -->
     <section id="admin-panel">
         <div class="admin-header-actions">
             <h2>🔒 Painel dos Pais - Lista</h2>
             <button class="btn-voltar" id="btn-voltar">⬅️ Voltar ao Site</button>
         </div>
         
-        <!-- DASHBOARD -->
         <div class="dashboard">
             <div class="dash-card dash-adultos">
                 <h3>👨‍👩‍👧 Adultos</h3>
@@ -299,7 +279,6 @@
         <div class="total-convidados" id="total-convidados">Total: 0 pessoas</div>
     </section>
 
-    <!-- POP-UP DE SUCESSO -->
     <div class="modal-overlay" id="modal-sucesso">
         <div class="modal-content">
             <img src="https://github.com/festagemeos/site/blob/main/fotogemeos.jpeg?raw=true" alt="Flávia e Renato" class="modal-img" onerror="this.src='https://via.placeholder.com/180/ffb6c1/ffffff?text=Foto'">
@@ -310,13 +289,12 @@
         </div>
     </div>
 
-    <!-- FIREBASE SDK -->
+    <!-- ========================================== -->
+    <!-- FIREBASE REALTIME DATABASE (CORRIGIDO)     -->
+    <!-- ========================================== -->
     <script type="module">
-        // ==========================================
-        // 1. CONFIGURAÇÃO DO FIREBASE
-        // ==========================================
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAmDhbkyJa04_51kn79HYqpD41IOR7dW70",
@@ -330,10 +308,10 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        const db = getDatabase(app);
 
         // ==========================================
-        // 2. LÓGICA DE ADICIONAR/REMOVER PESSOAS
+        // LÓGICA DE ADICIONAR/REMOVER PESSOAS
         // ==========================================
         const btnAddPessoa = document.getElementById('btn-add-pessoa');
         const convidadosContainer = document.getElementById('convidados-container');
@@ -359,7 +337,7 @@
         });
 
         // ==========================================
-        // 3. LÓGICA DO FORMULÁRIO (SALVAR E POP-UP)
+        // FORMULÁRIO DE CONFIRMAÇÃO
         // ==========================================
         const form = document.getElementById('form-rsvp');
         const modalSucesso = document.getElementById('modal-sucesso');
@@ -375,47 +353,45 @@
             btnSubmit.textContent = "Enviando...";
             btnSubmit.disabled = true;
 
-            const promises = [];
             let nomesValidos = 0;
 
-            for (let row of rows) {
-                const nome = row.querySelector('.nome-convidado').value.trim();
-                const tipo = row.querySelector('.tipo-convidado').value;
-                
-                if (nome !== "") {
-                    nomesValidos++;
-                    promises.push(
-                        addDoc(collection(db, "convidados"), {
+            try {
+                for (let row of rows) {
+                    const nome = row.querySelector('.nome-convidado').value.trim();
+                    const tipo = row.querySelector('.tipo-convidado').value;
+                    
+                    if (nome !== "") {
+                        nomesValidos++;
+                        // Envia para o Realtime Database
+                        await push(ref(db, 'convidados'), {
                             nome: nome,
                             tipo: tipo,
                             telefone: telefone,
-                            dataConfirmacao: new Date()
-                        })
-                    );
+                            dataConfirmacao: new Date().toISOString()
+                        });
+                    }
                 }
-            }
 
-            if (nomesValidos === 0) {
-                alert("Por favor, preencha pelo menos um nome.");
-                btnSubmit.textContent = "Confirmar Presença ✅";
-                btnSubmit.disabled = false;
-                return;
-            }
+                if (nomesValidos === 0) {
+                    alert("Por favor, preencha pelo menos um nome.");
+                    btnSubmit.textContent = "Confirmar Presença ✅";
+                    btnSubmit.disabled = false;
+                    return;
+                }
 
-            try {
-                await Promise.all(promises);
-                
+                // Mostra o pop-up
                 modalSucesso.style.display = 'flex';
-                form.reset();
                 
+                // Limpa o formulário
+                form.reset();
                 const extraRows = document.querySelectorAll('.convidado-row');
                 extraRows.forEach((row, index) => {
                     if (index > 0) row.remove();
                 });
 
             } catch (error) {
-                console.error("Erro ao salvar: ", error);
-                alert("Erro ao confirmar. Verifique sua conexão ou as regras do Firestore (devem estar como 'allow read, write: if true;').");
+                console.error("Erro ao salvar no Firebase: ", error);
+                alert("Erro ao confirmar. Verifique sua conexão ou as regras do Realtime Database (devem ser 'true' para leitura e escrita).");
             } finally {
                 btnSubmit.textContent = "Confirmar Presença ✅";
                 btnSubmit.disabled = false;
@@ -427,7 +403,7 @@
         });
 
         // ==========================================
-        // 4. LÓGICA DO PAINEL ADMIN
+        // PAINEL ADMIN
         // ==========================================
         const adminPanel = document.getElementById('admin-panel');
         const mainContent = document.getElementById('main-content');
@@ -442,7 +418,7 @@
             mainContent.style.display = 'none';
             adminPanel.style.display = 'block';
             window.scrollTo(0, 0);
-            carregarConvidados();
+            // O onValue já vai preencher a tabela automaticamente
         }
 
         function fecharAdmin() {
@@ -455,62 +431,61 @@
         if (window.location.hash === '#admin') abrirAdmin();
         btnVoltar.addEventListener('click', fecharAdmin);
 
-        async function carregarConvidados() {
-            tabelaBody.innerHTML = '<tr><td colspan="4">Carregando...</td></tr>'; 
+        // Escuta em tempo real os dados do Realtime Database
+        const convidadosRef = ref(db, 'convidados');
+        onValue(convidadosRef, (snapshot) => {
+            const data = snapshot.val();
+            tabelaBody.innerHTML = '';
+            
+            if (!data) {
+                tabelaBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Nenhum convidado confirmado ainda.</td></tr>';
+                dashAdultos.textContent = '0';
+                dashCriancas.textContent = '0';
+                totalConvidados.textContent = 'Total de confirmados: 0 pessoas';
+                return;
+            }
+
             let total = 0;
             let adultos = 0;
             let criancas = 0;
 
-            try {
-                const querySnapshot = await getDocs(collection(db, "convidados"));
-                tabelaBody.innerHTML = ''; 
+            Object.keys(data).forEach((key) => {
+                const convidado = data[key];
+                const tr = document.createElement('tr');
                 
-                if(querySnapshot.empty) {
-                     tabelaBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Nenhum convidado confirmado ainda.</td></tr>';
-                }
+                if (convidado.tipo === "Adulto") adultos++;
+                if (convidado.tipo === "Criança") criancas++;
 
-                querySnapshot.forEach((doc) => {
-                    const convidado = doc.data();
-                    const tr = document.createElement('tr');
-                    
-                    // Contagem para o Dashboard
-                    if(convidado.tipo === "Adulto") adultos++;
-                    if(convidado.tipo === "Criança") criancas++;
+                tr.innerHTML = `
+                    <td>${convidado.nome}</td>
+                    <td>${convidado.tipo}</td>
+                    <td>${convidado.telefone}</td>
+                    <td><button class="btn-deletar" data-id="${key}">🗑️</button></td>
+                `;
+                tabelaBody.appendChild(tr);
+                total++;
+            });
 
-                    tr.innerHTML = `
-                        <td>${convidado.nome}</td>
-                        <td>${convidado.tipo}</td>
-                        <td>${convidado.telefone}</td>
-                        <td><button class="btn-deletar" data-id="${doc.id}">🗑️</button></td>
-                    `;
-                    tabelaBody.appendChild(tr);
-                    total++;
-                });
+            totalConvidados.textContent = `Total de confirmados: ${total} pessoas`;
+            dashAdultos.textContent = adultos;
+            dashCriancas.textContent = criancas;
 
-                // Atualiza os textos
-                totalConvidados.textContent = `Total de confirmados: ${total} pessoas`;
-                dashAdultos.textContent = adultos;
-                dashCriancas.textContent = criancas;
-
-                document.querySelectorAll('.btn-deletar').forEach(btn => {
-                    btn.addEventListener('click', async (e) => {
-                        const id = e.target.getAttribute('data-id');
-                        if(confirm("Tem certeza que deseja cancelar a presença desta pessoa?")) {
-                            try {
-                                await deleteDoc(doc(db, "convidados", id));
-                                carregarConvidados(); 
-                            } catch (error) {
-                                console.error("Erro ao deletar: ", error);
-                                alert("Erro ao deletar o convidado.");
-                            }
+            // Adiciona evento de deletar
+            document.querySelectorAll('.btn-deletar').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    if (confirm("Tem certeza que deseja cancelar a presença desta pessoa?")) {
+                        try {
+                            await remove(ref(db, `convidados/${id}`));
+                            // O onValue vai atualizar a tabela automaticamente
+                        } catch (error) {
+                            console.error("Erro ao deletar: ", error);
+                            alert("Erro ao deletar o convidado.");
                         }
-                    });
+                    }
                 });
-            } catch (error) {
-                console.error("Erro ao buscar dados: ", error);
-                tabelaBody.innerHTML = '<tr><td colspan="4">Erro ao carregar os dados. Verifique o Firestore.</td></tr>';
-            }
-        }
+            });
+        });
     </script>
 </body>
 </html>
