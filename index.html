@@ -114,12 +114,49 @@
         
         .convidado-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; background: #f9f9f9; padding: 10px; border-radius: 10px; border: 1px solid #eee; }
         .convidado-row input[type="text"] { flex: 2; margin-bottom: 0; }
-        .convidado-row select { flex: 1; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 1rem; }
-        
+
+        /* --- NOVO SELETOR DE TIPO (TOGGLE) --- */
+        .tipo-selector {
+            display: flex;
+            background: #e8e8e8;
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+            flex: 1.4;
+            min-width: 0;
+        }
+        .tipo-btn {
+            flex: 1;
+            padding: 0.7rem 0.4rem;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: #777;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .tipo-btn.active {
+            background: var(--branco);
+            color: var(--roxo-magico);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .tipo-btn:not(.active):hover {
+            background: rgba(255,255,255,0.5);
+            color: #555;
+        }
+
         .btn-remover { background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
 
         .form-group input[type="text"], .form-group input[type="tel"] { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; font-family: 'Nunito', sans-serif; transition: border-color 0.3s; }
-        .form-group input:focus, .convidado-row select:focus { outline: none; border-color: var(--roxo-magico); }
+        .form-group input:focus { outline: none; border-color: var(--roxo-magico); }
 
         .btn-add-pessoa { background: #e0e0e0; color: #333; border: 2px dashed #aaa; padding: 0.8rem; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; margin-bottom: 1.5rem; transition: background 0.2s; font-family: 'Nunito', sans-serif; }
         .btn-add-pessoa:hover { background: #d0d0d0; }
@@ -175,8 +212,13 @@
             .subtitulo-banner { font-size: 1.8rem; }
             .theme-element { font-size: 1.8rem; opacity: 0.4; }
             .gaby-3, .toy-3 { display: none; }
-            .convidado-row { flex-direction: column; align-items: stretch; position: relative; padding-bottom: 40px; }
+            
+            /* Ajuste no mobile: input em cima, seletor embaixo */
+            .convidado-row { flex-direction: column; align-items: stretch; position: relative; padding-bottom: 10px; }
+            .convidado-row input[type="text"] { width: 100%; }
+            .tipo-selector { width: 100%; }
             .btn-remover { position: absolute; bottom: 10px; right: 10px; }
+            
             .container-formulario { padding: 1.5rem; }
             table { display: block; overflow-x: auto; white-space: nowrap; }
             .dashboard { flex-direction: column; }
@@ -209,7 +251,7 @@
         <div class="card-detalhes">
             <div class="card-header"><h3>🎟️ Detalhes da Festa</h3></div>
             <div class="card-body">
-                <div class="info-item"><div class="icon-box">📅</div><div class="info-text"><span class="label">Data</span><span class="value destaque">09 de Janeiro</span></div></div>
+                <div class="info-item"><div class="icon-box">📅</div><div class="info-text"><span class="label">Data</span><span class="value destaque">09 de Janeiro - SÁB</span></div></div>
                 <div class="info-item"><div class="icon-box">⏰</div><div class="info-text"><span class="label">Horário</span><span class="value">A partir das 14h</span></div></div>
                 <div class="info-item"><div class="icon-box">📍</div><div class="info-text"><span class="label">Local</span><span class="value">Associação Brasil</span></div></div>
             </div>
@@ -222,12 +264,13 @@
                 <div class="form-group">
                     <label>Quem vai comparecer?</label>
                     <div id="convidados-container">
+                        <!-- Linha inicial -->
                         <div class="convidado-row">
                             <input type="text" class="nome-convidado" placeholder="Nome completo" required autocomplete="new-password" value="">
-                            <select class="tipo-convidado">
-                                <option value="Criança">🧸 Criança</option>
-                                <option value="Adulto">👨‍👩‍👧 Adulto</option>
-                            </select>
+                            <div class="tipo-selector" data-value="Criança">
+                                <button type="button" class="tipo-btn active" data-tipo="Criança">🧸 Criança</button>
+                                <button type="button" class="tipo-btn" data-tipo="Adulto">👨‍👩‍👧 Adulto</button>
+                            </div>
                         </div>
                     </div>
                     <button type="button" class="btn-add-pessoa" id="btn-add-pessoa">+ Adicionar outra pessoa da família</button>
@@ -289,7 +332,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- FIREBASE REALTIME DATABASE (CORRIGIDO)     -->
+    <!-- FIREBASE REALTIME DATABASE                 -->
     <!-- ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -310,7 +353,7 @@
         const db = getDatabase(app);
 
         // ==========================================
-        // LÓGICA DE ADICIONAR/REMOVER PESSOAS
+        // LÓGICA DE ADICIONAR/REMOVER PESSOAS E TIPO
         // ==========================================
         const btnAddPessoa = document.getElementById('btn-add-pessoa');
         const convidadosContainer = document.getElementById('convidados-container');
@@ -320,18 +363,28 @@
             newRow.className = 'convidado-row';
             newRow.innerHTML = `
                 <input type="text" class="nome-convidado" placeholder="Nome completo" required autocomplete="new-password" value="">
-                <select class="tipo-convidado">
-                    <option value="Criança">🧸 Criança</option>
-                    <option value="Adulto">👨‍👩‍👧 Adulto</option>
-                </select>
+                <div class="tipo-selector" data-value="Criança">
+                    <button type="button" class="tipo-btn active" data-tipo="Criança">🧸 Criança</button>
+                    <button type="button" class="tipo-btn" data-tipo="Adulto">👨‍👩‍👧 Adulto</button>
+                </div>
                 <button type="button" class="btn-remover" title="Remover">✖</button>
             `;
             convidadosContainer.appendChild(newRow);
         });
 
+        // Delegação de eventos (funciona para linhas adicionadas dinamicamente)
         convidadosContainer.addEventListener('click', (e) => {
+            // Remover linha
             if (e.target.classList.contains('btn-remover')) {
                 e.target.closest('.convidado-row').remove();
+                return;
+            }
+            // Alterar tipo (Criança/Adulto)
+            if (e.target.classList.contains('tipo-btn')) {
+                const selector = e.target.closest('.tipo-selector');
+                selector.querySelectorAll('.tipo-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                selector.setAttribute('data-value', e.target.getAttribute('data-tipo'));
             }
         });
 
@@ -357,11 +410,11 @@
             try {
                 for (let row of rows) {
                     const nome = row.querySelector('.nome-convidado').value.trim();
-                    const tipo = row.querySelector('.tipo-convidado').value;
+                    // Lê o tipo do seletor (data-value)
+                    const tipo = row.querySelector('.tipo-selector').getAttribute('data-value');
                     
                     if (nome !== "") {
                         nomesValidos++;
-                        // Envia para o Realtime Database
                         await push(ref(db, 'convidados'), {
                             nome: nome,
                             tipo: tipo,
@@ -378,19 +431,25 @@
                     return;
                 }
 
-                // Mostra o pop-up
                 modalSucesso.style.display = 'flex';
                 
-                // Limpa o formulário
                 form.reset();
                 const extraRows = document.querySelectorAll('.convidado-row');
                 extraRows.forEach((row, index) => {
                     if (index > 0) row.remove();
                 });
 
+                // Reseta o seletor da primeira linha para Criança
+                const firstSelector = document.querySelector('.tipo-selector');
+                if (firstSelector) {
+                    firstSelector.setAttribute('data-value', 'Criança');
+                    firstSelector.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('active'));
+                    firstSelector.querySelector('[data-tipo="Criança"]').classList.add('active');
+                }
+
             } catch (error) {
                 console.error("Erro ao salvar no Firebase: ", error);
-                alert("Erro ao confirmar. Verifique sua conexão ou as regras do Realtime Database (devem ser 'true' para leitura e escrita).");
+                alert("Erro ao confirmar. Verifique sua conexão ou as regras do Realtime Database.");
             } finally {
                 btnSubmit.textContent = "Confirmar Presença ✅";
                 btnSubmit.disabled = false;
@@ -417,7 +476,6 @@
             mainContent.style.display = 'none';
             adminPanel.style.display = 'block';
             window.scrollTo(0, 0);
-            // O onValue já vai preencher a tabela automaticamente
         }
 
         function fecharAdmin() {
@@ -430,7 +488,6 @@
         if (window.location.hash === '#admin') abrirAdmin();
         btnVoltar.addEventListener('click', fecharAdmin);
 
-        // Escuta em tempo real os dados do Realtime Database
         const convidadosRef = ref(db, 'convidados');
         onValue(convidadosRef, (snapshot) => {
             const data = snapshot.val();
@@ -469,14 +526,12 @@
             dashAdultos.textContent = adultos;
             dashCriancas.textContent = criancas;
 
-            // Adiciona evento de deletar
             document.querySelectorAll('.btn-deletar').forEach(btn => {
                 btn.addEventListener('click', async (e) => {
                     const id = e.target.getAttribute('data-id');
                     if (confirm("Tem certeza que deseja cancelar a presença desta pessoa?")) {
                         try {
                             await remove(ref(db, `convidados/${id}`));
-                            // O onValue vai atualizar a tabela automaticamente
                         } catch (error) {
                             console.error("Erro ao deletar: ", error);
                             alert("Erro ao deletar o convidado.");
