@@ -7,7 +7,7 @@
 
     <!-- CONFIGURAÇÃO PARA COMPARTILHAMENTO (WHATSAPP) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="🎉 Festa de Aniversário - Flávia e Renato - 5 Anos!">
+    <meta property="og:title" content="🎉 Festa de Aniversário - Flávia e Renato - 5 Anos! - Venha comemorar com a gente! Dia 09/01 a partir das 14h no Clube Associação Brasil. Confirme sua presença!">
     <meta property="og:description" content="Venha comemorar com a gente! Dia 09/01 a partir das 14h no Clube Associação Brasil. Confirme sua presença!">
     <meta property="og:image" content="https://github.com/festagemeos/site/blob/main/fotogemeos.jpeg?raw=true">
     <meta property="og:image:width" content="1200">
@@ -115,43 +115,11 @@
         .convidado-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; background: #f9f9f9; padding: 10px; border-radius: 10px; border: 1px solid #eee; }
         .convidado-row input[type="text"] { flex: 2; margin-bottom: 0; }
 
-        /* --- NOVO SELETOR DE TIPO (TOGGLE) --- */
-        .tipo-selector {
-            display: flex;
-            background: #e8e8e8;
-            border-radius: 12px;
-            padding: 4px;
-            gap: 4px;
-            flex: 1.4;
-            min-width: 0;
-        }
-        .tipo-btn {
-            flex: 1;
-            padding: 0.7rem 0.4rem;
-            border: none;
-            background: transparent;
-            border-radius: 10px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 800;
-            cursor: pointer;
-            color: #777;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-        .tipo-btn.active {
-            background: var(--branco);
-            color: var(--roxo-magico);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        }
-        .tipo-btn:not(.active):hover {
-            background: rgba(255,255,255,0.5);
-            color: #555;
-        }
+        /* --- SELETOR DE TIPO (TOGGLE) --- */
+        .tipo-selector { display: flex; background: #e8e8e8; border-radius: 12px; padding: 4px; gap: 4px; flex: 1.4; min-width: 0; }
+        .tipo-btn { flex: 1; padding: 0.7rem 0.4rem; border: none; background: transparent; border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.85rem; font-weight: 800; cursor: pointer; color: #777; transition: all 0.2s ease; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .tipo-btn.active { background: var(--branco); color: var(--roxo-magico); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .tipo-btn:not(.active):hover { background: rgba(255,255,255,0.5); color: #555; }
 
         .btn-remover { background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
 
@@ -171,19 +139,26 @@
         .btn-mapa { display: inline-block; background: var(--amarelo-estrela); color: var(--texto-escuro); text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; border: 3px solid var(--branco); }
         .btn-mapa:hover { transform: scale(1.05); background: #ffcc00; }
 
-        /* --- MODAL DE SUCESSO --- */
-        .modal-overlay {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; padding: 20px;
-        }
-        .modal-content {
-            background: white; padding: 2.5rem 2rem; border-radius: 25px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 15px 30px rgba(0,0,0,0.5); border: 6px solid var(--amarelo-estrela); animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+        /* --- MODAIS --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; padding: 20px; }
+        
+        .modal-content { background: white; padding: 2.5rem 2rem; border-radius: 25px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 15px 30px rgba(0,0,0,0.5); border: 6px solid var(--amarelo-estrela); animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        /* Modal de Senha */
+        #modal-senha .modal-content { border-color: var(--roxo-magico); }
+        #input-senha { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-size: 1.2rem; margin-bottom: 1rem; text-align: center; font-family: 'Nunito', sans-serif; font-weight: bold; outline: none; }
+        #input-senha:focus { border-color: var(--roxo-magico); }
+        #erro-senha { color: #d32f2f; font-weight: bold; display: none; margin-bottom: 1rem; }
+
         .modal-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--rosa-gaby); margin-bottom: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: floatCard 3s ease-in-out infinite; }
         .modal-content h2 { color: var(--roxo-magico); font-family: 'Fredoka', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; line-height: 1.2; }
         .modal-content p { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; font-weight: 600; }
-        .modal-content .btn-fechar { background: #4CAF50; color: white; border: none; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-family: 'Fredoka', sans-serif; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; width: 100%; }
+        
+        .modal-content .btn-fechar { background: #4CAF50; color: white; border: none; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-family: 'Fredoka', sans-serif; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; width: 100%; margin-bottom: 10px; }
         .modal-content .btn-fechar:hover { transform: scale(1.05); }
+        .btn-cancelar { background: #ccc; color: #333; border: none; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-family: 'Fredoka', sans-serif; font-weight: bold; cursor: pointer; transition: transform 0.2s; width: 100%; }
+        .btn-cancelar:hover { transform: scale(1.05); }
 
         /* --- ADMIN PANEL --- */
         #admin-panel { display: none; background: var(--branco); width: 95%; max-width: 1000px; margin: 2rem auto; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 4px solid #d32f2f; position: relative; z-index: 10; }
@@ -213,7 +188,6 @@
             .theme-element { font-size: 1.8rem; opacity: 0.4; }
             .gaby-3, .toy-3 { display: none; }
             
-            /* Ajuste no mobile: input em cima, seletor embaixo */
             .convidado-row { flex-direction: column; align-items: stretch; position: relative; padding-bottom: 10px; }
             .convidado-row input[type="text"] { width: 100%; }
             .tipo-selector { width: 100%; }
@@ -264,7 +238,6 @@
                 <div class="form-group">
                     <label>Quem vai comparecer?</label>
                     <div id="convidados-container">
-                        <!-- Linha inicial -->
                         <div class="convidado-row">
                             <input type="text" class="nome-convidado" placeholder="Nome completo" required autocomplete="new-password" value="">
                             <div class="tipo-selector" data-value="Criança">
@@ -321,6 +294,7 @@
         <div class="total-convidados" id="total-convidados">Total: 0 pessoas</div>
     </section>
 
+    <!-- MODAL DE SUCESSO -->
     <div class="modal-overlay" id="modal-sucesso">
         <div class="modal-content">
             <img src="https://github.com/festagemeos/site/blob/main/fotogemeos.jpeg?raw=true" alt="Flávia e Renato" class="modal-img" onerror="this.src='https://via.placeholder.com/180/ffb6c1/ffffff?text=Foto'">
@@ -328,6 +302,18 @@
             <p>Os gêmeos <strong>Flávia e Renato</strong> estão super animados para receber vocês! Até Sábado dia 09/01.</p>
             <p style="color: #d32f2f; font-size: 1.2rem;"><strong>Obrigado por confirmar! 💖</strong></p>
             <button class="btn-fechar" id="btn-fechar-modal">Fechar</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE SENHA (ADMIN) -->
+    <div class="modal-overlay" id="modal-senha">
+        <div class="modal-content">
+            <h2>🔒 Acesso Restrito</h2>
+            <p>Digite a senha para acessar o painel dos pais:</p>
+            <input type="password" id="input-senha" placeholder="Senha de acesso">
+            <p id="erro-senha">Senha incorreta. Tente novamente.</p>
+            <button class="btn-fechar" id="btn-entrar-senha" style="background: var(--roxo-magico);">Entrar no Painel</button>
+            <button class="btn-cancelar" id="btn-cancelar-senha">Cancelar</button>
         </div>
     </div>
 
@@ -372,14 +358,11 @@
             convidadosContainer.appendChild(newRow);
         });
 
-        // Delegação de eventos (funciona para linhas adicionadas dinamicamente)
         convidadosContainer.addEventListener('click', (e) => {
-            // Remover linha
             if (e.target.classList.contains('btn-remover')) {
                 e.target.closest('.convidado-row').remove();
                 return;
             }
-            // Alterar tipo (Criança/Adulto)
             if (e.target.classList.contains('tipo-btn')) {
                 const selector = e.target.closest('.tipo-selector');
                 selector.querySelectorAll('.tipo-btn').forEach(btn => btn.classList.remove('active'));
@@ -410,7 +393,6 @@
             try {
                 for (let row of rows) {
                     const nome = row.querySelector('.nome-convidado').value.trim();
-                    // Lê o tipo do seletor (data-value)
                     const tipo = row.querySelector('.tipo-selector').getAttribute('data-value');
                     
                     if (nome !== "") {
@@ -439,7 +421,6 @@
                     if (index > 0) row.remove();
                 });
 
-                // Reseta o seletor da primeira linha para Criança
                 const firstSelector = document.querySelector('.tipo-selector');
                 if (firstSelector) {
                     firstSelector.setAttribute('data-value', 'Criança');
@@ -461,7 +442,7 @@
         });
 
         // ==========================================
-        // PAINEL ADMIN
+        // PAINEL ADMIN E SENHA
         // ==========================================
         const adminPanel = document.getElementById('admin-panel');
         const mainContent = document.getElementById('main-content');
@@ -471,8 +452,24 @@
         const dashCriancas = document.getElementById('dash-criancas');
         const btnVoltar = document.getElementById('btn-voltar');
         const bannerAdmin = document.getElementById('banner-admin');
+        
+        // Elementos do Modal de Senha
+        const modalSenha = document.getElementById('modal-senha');
+        const inputSenha = document.getElementById('input-senha');
+        const btnEntrarSenha = document.getElementById('btn-entrar-senha');
+        const btnCancelarSenha = document.getElementById('btn-cancelar-senha');
+        const erroSenha = document.getElementById('erro-senha');
+        const SENHA_CORRETA = "flare";
+
+        function solicitarSenha() {
+            modalSenha.style.display = 'flex';
+            inputSenha.value = ''; // Limpa o campo
+            erroSenha.style.display = 'none'; // Esconde o erro
+            inputSenha.focus(); // Foca no campo
+        }
 
         function abrirAdmin() {
+            modalSenha.style.display = 'none'; // Fecha modal de senha
             mainContent.style.display = 'none';
             adminPanel.style.display = 'block';
             window.scrollTo(0, 0);
@@ -484,8 +481,34 @@
             history.replaceState(null, null, window.location.pathname);
         }
 
-        bannerAdmin.addEventListener('dblclick', abrirAdmin);
-        if (window.location.hash === '#admin') abrirAdmin();
+        // Verifica a senha
+        btnEntrarSenha.addEventListener('click', () => {
+            if (inputSenha.value === SENHA_CORRETA) {
+                abrirAdmin();
+            } else {
+                erroSenha.style.display = 'block';
+                inputSenha.value = '';
+                inputSenha.focus();
+            }
+        });
+
+        // Permite apertar Enter no campo de senha
+        inputSenha.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                btnEntrarSenha.click();
+            }
+        });
+
+        // Cancelar senha
+        btnCancelarSenha.addEventListener('click', () => {
+            modalSenha.style.display = 'none';
+            history.replaceState(null, null, window.location.pathname); // Remove o #admin da URL
+        });
+
+        // Gatilhos de acesso
+        bannerAdmin.addEventListener('dblclick', solicitarSenha);
+        if (window.location.hash === '#admin') solicitarSenha();
+        
         btnVoltar.addEventListener('click', fecharAdmin);
 
         const convidadosRef = ref(db, 'convidados');
