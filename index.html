@@ -153,8 +153,16 @@
         }
         .localizacao h2 { color: var(--roxo-magico); margin-bottom: 1rem; font-size: 1.5rem; font-family: 'Fredoka', sans-serif; }
         .localizacao p { color: #555; margin-bottom: 1rem; font-weight: 700; font-size: 0.95rem; line-height: 1.4; }
-        .btn-mapa { display: inline-block; background: var(--amarelo-estrela); color: var(--texto-escuro); text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; border: 3px solid var(--branco); }
+
+        /* Container dos botões de ação do mapa */
+        .localizacao-acoes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+        .btn-mapa { display: inline-block; background: var(--amarelo-estrela); color: var(--texto-escuro); text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; border: 3px solid var(--branco); width: 100%; text-align: center; }
         .btn-mapa:hover { transform: scale(1.05); background: #ffcc00; }
+
+        .btn-copiar-endereco { display: inline-block; background: var(--roxo-magico); color: var(--branco); text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s, background 0.2s; border: 3px solid var(--branco); width: 100%; text-align: center; cursor: pointer; }
+        .btn-copiar-endereco:hover { transform: scale(1.05); background: #7b68ee; }
+        .btn-copiar-endereco.copiado { background: #4CAF50; }
 
         /* --- MODAIS --- */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; padding: 20px; }
@@ -251,8 +259,8 @@
             <div class="card-body">
                 <div class="info-item"><div class="icon-box">📅</div><div class="info-text"><span class="label">Data</span><span class="value destaque">09 de Janeiro - SÁB</span></div></div>
                 <div class="info-item"><div class="icon-box">⏰</div><div class="info-text"><span class="label">Horário</span><span class="value">A partir das 14h</span></div></div>
-                <div class="info-item"><div class="icon-box">📍</div><div class="info-text"><span class="label">Local</span><span class="value">Associação Copel Curitiba - Churrasqueira 10.</span></div></div>
-                <div class="info-item"><div class="icon-box">🍖</div><div class="info-text"><span class="label">Churrasqueira</span><span class="value">Churrasqueira 10</span></div></div>
+                <div class="info-item"><div class="icon-box">📍</div><div class="info-text"><span class="label">Local</span><span class="value">Associação Copel Curitiba.</span></div></div>
+                <div class="info-item"><div class="icon-box">🍖</div><div class="info-text"><span class="label">Churrasqueira</span><span class="value">Churrasqueira n-10</span></div></div>
                 <div class="info-item"><div class="icon-box">👕</div><div class="info-text"><span class="label">Traje</span><span class="value">Roupas leves e confortáveis</span></div></div>
             </div>
             <div class="card-footer">⚠️ Confirme sua presença até 03/01</div>
@@ -288,9 +296,15 @@
             <h2>🗺️ Onde será a festa?</h2>
             <p>Associação Copel Curitiba | No GPS, escreva 'Associação Copel Curitiba' e siga as placas de sinalização, junto a Subestação da Copel na Rua João Sigismundo Wysocki, 210 - Curitiba 82310-435</p>
             <p>👕 Lembrete: venham com roupas leves e confortáveis — a festa é ao ar livre e o dia promete estar quente! ☀️</p>
-            <a href="https://maps.app.goo.gl/N8CXxTi5r3Vxjw2v5" target="_blank" class="btn-mapa">
-                🗺️ Abrir no Google Maps
-            </a>
+            
+            <div class="localizacao-acoes">
+                <a href="https://maps.app.goo.gl/N8CXxTi5r3Vxjw2v5" target="_blank" class="btn-mapa">
+                    🗺️ Abrir no Google Maps
+                </a>
+                <button type="button" class="btn-copiar-endereco" id="btn-copiar-endereco">
+                    📋 Copiar Endereço
+                </button>
+            </div>
         </section>
     </div>
 
@@ -401,6 +415,46 @@
                 selector.querySelectorAll('.tipo-btn').forEach(btn => btn.classList.remove('active'));
                 e.target.classList.add('active');
                 selector.setAttribute('data-value', e.target.getAttribute('data-tipo'));
+            }
+        });
+
+        // ==========================================
+        // COPIAR ENDEREÇO PARA A ÁREA DE TRANSFERÊNCIA
+        // ==========================================
+        const ENDERECO_FESTA = "Associação Copel Curitiba - Rua João Sigismundo Wysocki, 210 - Curitiba - PR, 82310-435 (Churrasqueira 10)";
+        const btnCopiarEndereco = document.getElementById('btn-copiar-endereco');
+
+        btnCopiarEndereco.addEventListener('click', async () => {
+            try {
+                // Tenta usar a API moderna (Clipboard API)
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(ENDERECO_FESTA);
+                } else {
+                    // Fallback para navegadores antigos ou contextos não seguros (HTTP)
+                    const textarea = document.createElement('textarea');
+                    textarea.value = ENDERECO_FESTA;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.focus();
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                }
+
+                // Feedback visual de sucesso
+                const textoOriginal = btnCopiarEndereco.innerHTML;
+                btnCopiarEndereco.innerHTML = '✅ Endereço Copiado!';
+                btnCopiarEndereco.classList.add('copiado');
+
+                setTimeout(() => {
+                    btnCopiarEndereco.innerHTML = textoOriginal;
+                    btnCopiarEndereco.classList.remove('copiado');
+                }, 2000);
+
+            } catch (error) {
+                console.error("Erro ao copiar endereço: ", error);
+                alert("Não foi possível copiar automaticamente. Endereço:\n\n" + ENDERECO_FESTA);
             }
         });
 
