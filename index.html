@@ -176,6 +176,28 @@
         #input-senha:focus { border-color: var(--roxo-magico); }
         #erro-senha { color: #d32f2f; font-weight: bold; display: none; margin-bottom: 1rem; }
 
+        /* Modal de Aviso (Abertura do Site) */
+        #modal-aviso .modal-content {
+            border-color: #ff69b4;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        #modal-aviso .modal-content h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+        #modal-aviso .modal-content p {
+            margin-bottom: 0.7rem;
+            font-size: 1rem;
+            line-height: 1.4;
+            font-weight: 600;
+            color: #555;
+        }
+        #modal-aviso .modal-content p:last-of-type {
+            margin-bottom: 1.2rem;
+        }
+
         .modal-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--rosa-gaby); margin-bottom: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: floatCard 3s ease-in-out infinite; }
         .modal-content h2 { color: var(--roxo-magico); font-family: 'Fredoka', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; line-height: 1.2; }
         .modal-content p { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; font-weight: 600; }
@@ -260,7 +282,7 @@
                 <div class="info-item"><div class="icon-box">📅</div><div class="info-text"><span class="label">Data</span><span class="value destaque">09 de Janeiro - SÁB</span></div></div>
                 <div class="info-item"><div class="icon-box">⏰</div><div class="info-text"><span class="label">Horário</span><span class="value">A partir das 14h</span></div></div>
                 <div class="info-item"><div class="icon-box">📍</div><div class="info-text"><span class="label">Local</span><span class="value">Associação Copel Curitiba.</span></div></div>
-                <div class="info-item"><div class="icon-box">🍖</div><div class="info-text"><span class="label">Churrasqueira</span><span class="value">Churrasqueira n-10</span></div></div>
+                <div class="info-item"><div class="icon-box">🏠</div><div class="info-text"><span class="label">Espaço</span><span class="value">Rancho</span></div></div>
                 <div class="info-item"><div class="icon-box">👕</div><div class="info-text"><span class="label">Traje</span><span class="value">Roupas leves e confortáveis</span></div></div>
             </div>
             <div class="card-footer">⚠️ Confirme sua presença até 26/12</div>
@@ -337,6 +359,20 @@
         </table>
         <div class="total-convidados" id="total-convidados">Total: 0 pessoas</div>
     </section>
+
+    <!-- MODAL DE AVISO (ABERTURA DO SITE) -->
+    <div class="modal-overlay" id="modal-aviso">
+        <div class="modal-content">
+            <img src="https://github.com/festagemeos/site/blob/main/fotogemeos.jpg?raw=true" alt="Flávia e Renato" class="modal-img" onerror="this.src='https://via.placeholder.com/180/ffb6c1/ffffff?text=Foto'">
+            <h2>🎉 Oba! Nossa festa está chegando! 🎂💖</h2>
+            <p>Queremos agradecer a todos que confirmaram presença e vão comemorar esse dia tão especial com a gente!</p>
+            <p>Nossa listinha de convidados já foi encerrada e estamos preparando tudo com muito carinho para receber vocês. Por isso, o botão de confirmação não está mais disponível.</p>
+            <p>Mas o mais importante é que a nossa festa está chegando! Esperamos vocês no dia 09/01 para uma comemoração cheia de alegria, brincadeiras e diversão.</p>
+            <p>Estamos contando os dias para brincar e comemorar nossos 5 aninhos com vocês! 🥳🎈</p>
+            <p style="color: #d32f2f; font-size: 1.1rem;"><strong>Com carinho,<br>Flávia e Renato ❤️</strong></p>
+            <button class="btn-fechar" id="btn-fechar-aviso">Fechar</button>
+        </div>
+    </div>
 
     <!-- MODAL DE SUCESSO -->
     <div class="modal-overlay" id="modal-sucesso">
@@ -421,16 +457,14 @@
         // ==========================================
         // COPIAR ENDEREÇO PARA A ÁREA DE TRANSFERÊNCIA
         // ==========================================
-        const ENDERECO_FESTA = "Associação Copel Curitiba - Rua João Sigismundo Wysocki, 210 - Curitiba - PR, 82310-435 (Churrasqueira 10)";
+        const ENDERECO_FESTA = "Associação Copel Curitiba - Rua João Sigismundo Wysocki, 210 - Curitiba - PR, 82310-435 (Rancho)";
         const btnCopiarEndereco = document.getElementById('btn-copiar-endereco');
 
         btnCopiarEndereco.addEventListener('click', async () => {
             try {
-                // Tenta usar a API moderna (Clipboard API)
                 if (navigator.clipboard && window.isSecureContext) {
                     await navigator.clipboard.writeText(ENDERECO_FESTA);
                 } else {
-                    // Fallback para navegadores antigos ou contextos não seguros (HTTP)
                     const textarea = document.createElement('textarea');
                     textarea.value = ENDERECO_FESTA;
                     textarea.style.position = 'fixed';
@@ -442,7 +476,6 @@
                     document.body.removeChild(textarea);
                 }
 
-                // Feedback visual de sucesso
                 const textoOriginal = btnCopiarEndereco.innerHTML;
                 btnCopiarEndereco.innerHTML = '✅ Endereço Copiado!';
                 btnCopiarEndereco.classList.add('copiado');
@@ -529,6 +562,22 @@
         });
 
         // ==========================================
+        // POPUP DE AVISO (ABERTURA DO SITE)
+        // ==========================================
+        const modalAviso = document.getElementById('modal-aviso');
+        const btnFecharAviso = document.getElementById('btn-fechar-aviso');
+
+        // Mostrar o popup ao carregar a página
+        modalAviso.style.display = 'flex';
+
+        btnFecharAviso.addEventListener('click', () => {
+            modalAviso.style.display = 'none';
+        });
+
+        // Lista de convidados encerrada - ocultar o formulário de confirmação
+        document.getElementById('secao-rsvp').style.display = 'none';
+
+        // ==========================================
         // PAINEL ADMIN E SENHA
         // ==========================================
         const adminPanel = document.getElementById('admin-panel');
@@ -604,17 +653,13 @@
                 return;
             }
 
-            // Cria o conteúdo do CSV
-            // \uFEFF é o BOM (Byte Order Mark) para garantir que o Excel leia os acentos corretamente
             let csvContent = "\uFEFF"; 
             csvContent += "Nome Completo,Tipo,Telefone\n";
 
             listaConvidadosParaExportar.forEach(convidado => {
-                // Coloca os campos entre aspas para evitar problemas com vírgulas nos nomes
                 csvContent += `"${convidado.nome}","${convidado.tipo}","${convidado.telefone}"\n`;
             });
 
-            // Cria o arquivo para download
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -632,7 +677,7 @@
         onValue(convidadosRef, (snapshot) => {
             const data = snapshot.val();
             tabelaBody.innerHTML = '';
-            listaConvidadosParaExportar = []; // Limpa a lista antes de repopular
+            listaConvidadosParaExportar = [];
             
             if (!data) {
                 tabelaBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Nenhum convidado confirmado ainda.</td></tr>';
@@ -650,7 +695,6 @@
                 const convidado = data[key];
                 const tr = document.createElement('tr');
                 
-                // Adiciona à lista de exportação
                 listaConvidadosParaExportar.push(convidado);
 
                 if (convidado.tipo === "Adulto") adultos++;
