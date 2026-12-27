@@ -107,7 +107,7 @@
         .info-text .label { font-size: 0.85rem; color: #888; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
         .info-text .value { font-size: 1.25rem; font-weight: 800; color: var(--texto-escuro); font-family: 'Fredoka', sans-serif; }
         .info-text .value.destaque { color: #d32f2f; }
-        .card-footer { background: rgba(255, 215, 0, 0.2); padding: 10px; text-align: center; font-weight: 800; color: #d32f2f; font-size: 1rem; border-top: 2px dashed var(--amarelo-estrela); }
+        .card-footer { background: rgba(255, 215, 0, 0.2); padding: 12px 10px; text-align: center; font-weight: 800; color: #d32f2f; font-size: 1rem; border-top: 2px dashed var(--amarelo-estrela); }
 
         /* --- FORMULÁRIO --- */
         .container-formulario { background: var(--branco); padding: 2rem; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); width: 90%; max-width: 500px; margin: 0 auto 2rem auto; border-top: 8px solid var(--amarelo-estrela); position: relative; z-index: 2; }
@@ -136,7 +136,7 @@
         button.btn-confirmar:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
         button.btn-confirmar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
-        /* --- LOCALIZAÇÃO (agora em formato de card seguindo o layout) --- */
+        /* --- LOCALIZAÇÃO --- */
         .localizacao {
             text-align: center;
             margin: 1rem auto 3rem auto;
@@ -154,7 +154,6 @@
         .localizacao h2 { color: var(--roxo-magico); margin-bottom: 1rem; font-size: 1.5rem; font-family: 'Fredoka', sans-serif; }
         .localizacao p { color: #555; margin-bottom: 1rem; font-weight: 700; font-size: 0.95rem; line-height: 1.4; }
 
-        /* Container dos botões de ação do mapa */
         .localizacao-acoes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 
         .btn-mapa { display: inline-block; background: var(--amarelo-estrela); color: var(--texto-escuro); text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; border: 3px solid var(--branco); width: 100%; text-align: center; }
@@ -170,7 +169,6 @@
         .modal-content { background: white; padding: 2.5rem 2rem; border-radius: 25px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 15px 30px rgba(0,0,0,0.5); border: 6px solid var(--amarelo-estrela); animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         
-        /* Modal de Senha */
         #modal-senha .modal-content { border-color: var(--roxo-magico); }
         #input-senha { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-size: 1.2rem; margin-bottom: 1rem; text-align: center; font-family: 'Nunito', sans-serif; font-weight: bold; outline: none; }
         #input-senha:focus { border-color: var(--roxo-magico); }
@@ -217,7 +215,6 @@
         .btn-voltar:hover, .btn-exportar:hover { opacity: 0.8; }
         .btn-deletar { background: #ff4d4d; color: white; border: none; padding: 0.6rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; }
         
-        /* DASHBOARD */
         .dashboard { display: flex; gap: 15px; margin-bottom: 20px; }
         .dash-card { flex: 1; padding: 15px; border-radius: 15px; text-align: center; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         .dash-adultos { background: var(--roxo-magico); }
@@ -285,7 +282,7 @@
                 <div class="info-item"><div class="icon-box">🏠</div><div class="info-text"><span class="label">Espaço</span><span class="value">Rancho</span></div></div>
                 <div class="info-item"><div class="icon-box">👕</div><div class="info-text"><span class="label">Traje</span><span class="value">Roupas leves e confortáveis</span></div></div>
             </div>
-            <div class="card-footer">⚠️ Confirme sua presença até 26/12</div>
+            <div class="card-footer" id="contador-festa">⏳ Calculando...</div>
         </div>
 
         <section class="container-formulario" id="secao-rsvp">
@@ -365,11 +362,11 @@
         <div class="modal-content">
             <img src="https://github.com/festagemeos/site/blob/main/fotogemeos.jpg?raw=true" alt="Flávia e Renato" class="modal-img" onerror="this.src='https://via.placeholder.com/180/ffb6c1/ffffff?text=Foto'">
             <h2>🎉 Oba! Nossa festa está chegando! 🎂💖</h2>
-            <p>Queremos agradecer a todos que confirmaram presença e vão comemorar esse dia tão especial com a gente!</p>
-            <p>Nossa listinha de convidados já foi encerrada e estamos preparando tudo com muito carinho para receber vocês. Por isso, o botão de confirmação não está mais disponível.</p>
-            <p>Mas o mais importante é que a nossa festa está chegando! Esperamos vocês no dia 09/01 para uma comemoração cheia de alegria, brincadeiras e diversão.</p>
-            <p>Estamos contando os dias para brincar e comemorar nossos 5 aninhos com vocês! 🥳🎈</p>
-            <p style="color: #d32f2f; font-size: 1.1rem;"><strong>Com carinho,<br>Flávia e Renato ❤️</strong></p>
+            <p>Oi! 🥰</p>
+            <p>Obrigado a todos que confirmaram presença! Nossa listinha já foi fechada e estamos preparando tudo com muito carinho.</p>
+            <p>Agora é só esperar pelo dia 09/01 para comemorar nossos 5 aninhos com muita brincadeira e diversão!</p>
+            <p>Estamos esperando vocês! ❤️</p>
+            <p style="color: #d32f2f; font-size: 1.1rem;"><strong>Flávia e Renato 🥳</strong></p>
             <button class="btn-fechar" id="btn-fechar-aviso">Fechar</button>
         </div>
     </div>
@@ -418,8 +415,42 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // Variável global para armazenar a lista atual
         let listaConvidadosParaExportar = [];
+
+        // ==========================================
+        // CONTADOR PARA O DIA DA FESTA
+        // ==========================================
+        function atualizarContadorFesta() {
+            const contador = document.getElementById('contador-festa');
+            if (!contador) return;
+
+            const agora = new Date();
+            let ano = agora.getFullYear();
+            let alvo = new Date(ano, 0, 9, 14, 0, 0); // 09 de janeiro às 14:00
+
+            // Se a data já passou neste ano, considera o próximo ano
+            if (agora > alvo) {
+                alvo = new Date(ano + 1, 0, 9, 14, 0, 0);
+            }
+
+            const diff = alvo - agora;
+
+            if (diff <= 0) {
+                contador.textContent = '🎉 É hoje! A festa começou!';
+                return;
+            }
+
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+            const textoDias = dias === 1 ? '1 dia' : `${dias} dias`;
+            const textoHoras = horas === 1 ? '1 hora' : `${horas} horas`;
+
+            contador.textContent = `⏳ Faltam ${textoDias} e ${textoHoras} para a festa!`;
+        }
+
+        atualizarContadorFesta();
+        setInterval(atualizarContadorFesta, 60000); // atualiza a cada minuto
 
         // ==========================================
         // LÓGICA DE ADICIONAR/REMOVER PESSOAS E TIPO
@@ -567,7 +598,6 @@
         const modalAviso = document.getElementById('modal-aviso');
         const btnFecharAviso = document.getElementById('btn-fechar-aviso');
 
-        // Mostrar o popup ao carregar a página
         modalAviso.style.display = 'flex';
 
         btnFecharAviso.addEventListener('click', () => {
@@ -590,7 +620,6 @@
         const btnExportar = document.getElementById('btn-exportar');
         const bannerAdmin = document.getElementById('banner-admin');
         
-        // Elementos do Modal de Senha
         const modalSenha = document.getElementById('modal-senha');
         const inputSenha = document.getElementById('input-senha');
         const btnEntrarSenha = document.getElementById('btn-entrar-senha');
